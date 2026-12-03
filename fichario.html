@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dexfolio 3x3 - Fichário de Cartas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="binder-modal" class="binder-overlay">
+    <!-- Barra Superior -->
+    <header class="binder-header">
+      <div class="header-left">
+        <span class="status-dot"></span>
+        <strong id="total-cards">0</strong>
+        <span id="page-indicator">Páginas 1-2 de 20</span>
+      </div>
+
+      <div class="header-right">
+        <button id="btn-color" class="header-btn">
+          <span>◐</span> Colorido
+        </button>
+        <button id="btn-fullscreen" class="header-btn">
+          <span>⛶</span> Tela cheia
+        </button>
+        <button id="btn-close" class="header-btn btn-close">
+          ✕ Fechar
+        </button>
+      </div>
+    </header>
+
+    <!-- Área Principal do Fichário -->
+    <main class="binder-body">
+      <button id="prev-page" class="nav-arrow" aria-label="Página anterior">‹</button>
+
+      <div class="binder-book">
+        <!-- Página Esquerda -->
+        <section class="binder-page" id="left-page">
+          <div class="page-top">
+            <span class="page-number" id="left-page-title">PÁGINA 1</span>
+            <span class="page-brand">DEXFOLIO 3x3</span>
+          </div>
+          <div class="card-grid" id="left-grid"></div>
+        </section>
+
+        <!-- Divisória Central (Lombada) -->
+        <div class="binder-spine"></div>
+
+        <!-- Página Direita -->
+        <section class="binder-page" id="right-page">
+          <div class="page-top">
+            <span class="page-number" id="right-page-title">PÁGINA 2</span>
+            <span class="page-brand">DEXFOLIO 3x3</span>
+          </div>
+          <div class="card-grid" id="right-grid"></div>
+        </section>
+      </div>
+
+      <button id="next-page" class="nav-arrow" aria-label="Próxima página">›</button>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

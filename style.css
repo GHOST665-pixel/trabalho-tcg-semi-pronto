@@ -1,0 +1,216 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background-color: #0d0e12;
+  color: #e4e6eb;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.binder-overlay {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: radial-gradient(circle at center, #181a20 0%, #0d0e12 100%);
+}
+
+/* Barra Superior */
+.binder-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 28px;
+  border-bottom: 1px solid #22252e;
+  font-size: 14px;
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(45deg, #ff5f6d, #ffc371, #38ef7d, #00c6ff);
+}
+
+#page-indicator {
+  color: #9ca3af;
+}
+
+.header-right {
+  display: flex;
+  gap: 10px;
+}
+
+.header-btn {
+  background-color: #1c1f26;
+  color: #e4e6eb;
+  border: 1px solid #2e323d;
+  padding: 7px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.header-btn:hover {
+  background-color: #262a34;
+  border-color: #4b5563;
+}
+
+.btn-close {
+  color: #f87171;
+  border-color: #3f2226;
+  background-color: #241619;
+}
+
+.btn-close:hover {
+  background-color: #381d22;
+}
+
+/* Área Central e Setas */
+.binder-body {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  padding: 16px 24px;
+}
+
+.nav-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background-color: #1c1f26;
+  border: 1px solid #2e323d;
+  color: #9ca3af;
+  font-size: 22px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.nav-arrow:hover:not(:disabled) {
+  background-color: #2d323e;
+  color: #fff;
+}
+
+.nav-arrow:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* Estrutura do Fichário */
+.binder-book {
+  display: flex;
+  background-color: #14161b;
+  border: 1px solid #262932;
+  border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+  height: 100%;
+  max-height: 820px;
+  aspect-ratio: 1.42 / 1;
+  overflow: hidden;
+}
+
+.binder-page {
+  flex: 1;
+  padding: 16px 22px;
+  display: flex;
+  flex-direction: column;
+}
+
+.binder-spine {
+  width: 14px;
+  background: linear-gradient(
+    90deg,
+    #0b0c0f 0%,
+    #1f222a 35%,
+    #090a0c 50%,
+    #1f222a 65%,
+    #0b0c0f 100%
+  );
+  border-left: 1px solid #22252e;
+  border-right: 1px solid #22252e;
+}
+
+.page-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  color: #6b7280;
+  margin-bottom: 12px;
+}
+
+/* Grade 3x3 */
+.card-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 12px;
+}
+
+/* Estilo da Carta e Slot Vazio */
+.card-slot {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  background-color: #191c23;
+  border: 1px dashed #2e3340;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card-slot.has-card {
+  border: none;
+  cursor: pointer;
+}
+
+.card-slot.has-card:hover {
+  transform: scale(1.04);
+  z-index: 2;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+}
+
+.card-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.3s ease;
+}
+
+/* Filtro Preto e Branco */
+.grayscale-mode .card-slot img {
+  filter: grayscale(100%) contrast(1.1);
+}
+
+.slot-placeholder {
+  text-align: center;
+  color: #4b5563;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  line-height: 1.5;
+}

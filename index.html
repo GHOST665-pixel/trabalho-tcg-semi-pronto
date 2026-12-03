@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DexFolio - Seu fichário de cartas</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #131118;
+            background-image: 
+                radial-gradient(circle at 20% 25%, rgba(62, 34, 68, 0.45) 0%, transparent 50%),
+                radial-gradient(circle at 80% 75%, rgba(88, 39, 32, 0.35) 0%, transparent 50%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 48px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            background-color: rgba(19, 17, 24, 0.6);
+            backdrop-filter: blur(8px);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: #fff;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(180deg, #f05a28 0%, #f05a28 46%, #18161f 46%, #18161f 54%, #ffffff 54%, #ffffff 100%);
+            border: 2px solid #2b2736;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon::after {
+            content: '';
+            width: 10px;
+            height: 10px;
+            background: #ffffff;
+            border: 2.5px solid #18161f;
+            border-radius: 50%;
+        }
+
+        .brand-text h1 {
+            font-size: 16px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .brand-text span {
+            font-size: 11px;
+            color: #9ca3af;
+            display: block;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary-pill {
+            background-color: #f05a28;
+            color: #ffffff;
+            padding: 9px 20px;
+            border-radius: 999px;
+            font-size: 13px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s;
+        }
+
+        .btn-primary-pill:hover {
+            background-color: #e04d1c;
+        }
+
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 64px 32px;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 56px;
+            align-items: center;
+        }
+
+        .pill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 6px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            color: #d1d5db;
+            margin-bottom: 24px;
+        }
+
+        .pill-badge span {
+            color: #f05a28;
+            font-weight: bold;
+        }
+
+        .hero-title {
+            font-size: 54px;
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.02em;
+            margin-bottom: 20px;
+        }
+
+        .hero-title .highlight {
+            color: #f05a28;
+        }
+
+        .hero-subtitle {
+            font-size: 16px;
+            color: #9ca3af;
+            line-height: 1.6;
+            max-width: 500px;
+            margin-bottom: 36px;
+        }
+
+        .cta-group {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .btn-cta-main {
+            background-color: #f05a28;
+            color: #ffffff;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: background 0.2s, transform 0.1s;
+        }
+
+        .btn-cta-main:hover {
+            background-color: #e04d1c;
+        }
+
+        .btn-cta-secondary {
+            background-color: #191720;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #e5e7eb;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: border-color 0.2s;
+        }
+
+        .btn-cta-secondary:hover {
+            border-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .binder-preview {
+            background-color: #191720;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+
+        .binder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .binder-header span {
+            font-size: 12px;
+            font-weight: 700;
+            color: #9ca3af;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .binder-badge {
+            background: rgba(240, 90, 40, 0.15);
+            color: #f05a28;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .grid-3x3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .card-slot {
+            aspect-ratio: 2.5 / 3.5;
+            background-color: #121017;
+            border: 1px dashed rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .card-slot.filled {
+            border-style: solid;
+            border-color: rgba(240, 90, 40, 0.35);
+            background: linear-gradient(145deg, #1f1b29 0%, #14121a 100%);
+        }
+
+        .card-slot strong {
+            font-size: 12px;
+            color: #f9fafb;
+            margin-bottom: 4px;
+        }
+
+        .card-slot small {
+            font-size: 10px;
+            color: #9ca3af;
+        }
+
+        .card-slot.empty small {
+            color: #4b5563;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px;
+            font-size: 12px;
+            color: #6b7280;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        @media (max-width: 900px) {
+            main {
+                grid-template-columns: 1fr;
+                padding: 40px 24px;
+            }
+            header {
+                padding: 16px 24px;
+            }
+            .hero-title {
+                font-size: 38px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="index.html" class="brand">
+            <div class="logo-icon"></div>
+            <div class="brand-text">
+                <h1>DexFolio</h1>
+                <span>Seu fichário de cartas</span>
+            </div>
+        </a>
+        <div class="nav-actions">
+            <a href="cadastro.php" class="btn-primary-pill">Criar conta</a>
+        </div>
+    </header>
+
+    <main>
+        <section>
+            <div class="pill-badge">
+                <span>✦</span> Colecionismo digital organizado
+            </div>
+
+            <h2 class="hero-title">Seu fichário Pokémon, <span class="highlight">sempre com você.</span></h2>
+            <p class="hero-subtitle">
+                Organize suas cartas em folhas 3×3, acompanhe sua coleção completa, anuncie cartas repetidas e negocie direto pelo chat com outros colecionadores.
+            </p>
+
+            <div class="cta-group">
+                <a href="cadastro.php" class="btn-cta-main">Criar minha conta grátis &rsaquo;</a>
+                <a href="#recursos" class="btn-cta-secondary">Conhecer recursos</a>
+            </div>
+        </section>
+
+        <section class="binder-preview" id="recursos">
+            <div class="binder-header">
+                <span>Folha #01 • Visualização 3×3</span>
+                <div class="binder-badge">Base Set / Coleção</div>
+            </div>
+
+            <div class="grid-3x3">
+                <div class="card-slot filled">
+                    <strong>Charizard</strong>
+                    <small>#004 • Holo</small>
+                </div>
+                <div class="card-slot filled">
+                    <strong>Blastoise</strong>
+                    <small>#002 • Holo</small>
+                </div>
+                <div class="card-slot filled">
+                    <strong>Venusaur</strong>
+                    <small>#015 • Holo</small>
+                </div>
+                <div class="card-slot filled">
+                    <strong>Pikachu</strong>
+                    <small>#058 • Comum</small>
+                </div>
+                <div class="card-slot empty">
+                    <small>+ Espaço livre</small>
+                </div>
+                <div class="card-slot empty">
+                    <small>+ Espaço livre</small>
+                </div>
+            </div>
